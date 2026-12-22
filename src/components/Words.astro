@@ -1,0 +1,9 @@
+---
+/** 단어마다 따로 움직일 수 있게 글을 나눕니다. */
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(' ');
+---
+{words.map((word, i) => <Fragment><span class="word" style={`--i:${i}`}>{word}</span>{' '}</Fragment>)}

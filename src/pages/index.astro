@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Riderly from '../components/Riderly.astro';
+import Cases from '../components/Cases.astro';
+import Career from '../components/Career.astro';
+import Harness from '../components/Harness.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+---
+<Base title={`${profile.name} 포트폴리오`} description={profile.description}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Riderly />
+    <Cases />
+    <Career />
+    <Harness />
+    <Skills />
+  </main>
+  <Contact />
+</Base>

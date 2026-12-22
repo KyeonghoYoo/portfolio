@@ -1,0 +1,52 @@
+---
+import { links, profile, sections } from '../data/profile';
+---
+<header class="bar">
+  <a class="name" href="#top">{profile.name}</a>
+  <nav class="menu" aria-label="본문">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+  </nav>
+  <div class="reach">
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+  <button class="toggle" type="button" data-menu-open aria-haspopup="dialog">메뉴</button>
+</header>
+
+<dialog class="sheet" aria-label="메뉴" autofocus>
+  <div class="sheet-bar">
+    <span class="name">{profile.name}</span>
+    <button class="toggle" type="button" data-menu-close>닫기</button>
+  </div>
+  <nav class="sheet-menu" aria-label="본문">
+    {sections.map((s, i) => <a href={`#${s.id}`} style={`--i:${i}`}>{s.label}</a>)}
+  </nav>
+  <div class="sheet-reach" style={`--i:${sections.length}`}>
+    <a href={`mailto:${profile.email}`}>메일</a>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+</dialog>
+
+<script>
+  import { onScroll } from '../scripts/scroll';
+
+  const sheet = document.querySelector<HTMLDialogElement>('.sheet')!;
+  document.querySelector('[data-menu-open]')!.addEventListener('click', () => sheet.showModal());
+  sheet.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a, [data-menu-close]')) sheet.close();
+  });
+
+  // 화면 위 1/3 지점을 지나는 섹션을 메뉴에 표시
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('.menu a')].map((link) => ({
+    link,
+    section: document.querySelector<HTMLElement>(link.hash)!,
+  }));
+  onScroll(() => {
+    const line = innerHeight / 3;
+    for (const { link, section } of items) {
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top <= line && bottom > line) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  });
+</script>

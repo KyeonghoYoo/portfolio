@@ -1,0 +1,62 @@
+---
+import { cases } from '../data/cases';
+---
+<section id="cases" class="cases" style={`--count:${cases.length}`}>
+  <div class="pin">
+    <h2>문제 해결</h2>
+    <ol class="case-list">
+      {cases.map((c, i) => (
+        <li class:list={['case', { on: i === 0 }]} id={`case-${i + 1}`} style={`--i:${i}`}>
+          <h3><a href={`#case-${i + 1}`}>{c.title}</a></h3>
+          <div class="case-body">
+            <p class="where">{c.where}</p>
+            <p class="result">{c.result}</p>
+            <p class="detail">{c.detail}</p>
+            {c.link && <p class="source"><a class="link" href={c.link.href}>{c.link.label}</a></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { clamp, onScroll } from '../scripts/scroll';
+
+  const section = document.querySelector<HTMLElement>('.cases')!;
+  const pin = section.querySelector<HTMLElement>('.pin')!;
+  const list = section.querySelector<HTMLElement>('.case-list')!;
+  const items = [...section.querySelectorAll<HTMLElement>('.case')];
+  let active = 0;
+
+  // 넓은 화면에서만 구간을 고정합니다. 조건은 global.css의 .pin에 있습니다.
+  const pinned = () => getComputedStyle(pin).position === 'sticky';
+  const distance = () => section.offsetHeight - innerHeight;
+
+  onScroll(() => {
+    if (!pinned()) return;
+    const progress = clamp(-section.getBoundingClientRect().top / distance(), 0, 1);
+    const next = Math.min(items.length - 1, Math.floor(progress * items.length));
+    if (next === active) return;
+    active = next;
+    list.style.setProperty('--active', String(active));
+    items.forEach((item, i) => item.classList.toggle('on', i === active));
+  });
+
+  const show = (index: number) => {
+    const top = section.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (distance() * (index + 0.5)) / items.length });
+  };
+
+  items.forEach((item, i) => {
+    item.querySelector('h3 a')!.addEventListener('click', (event) => {
+      if (!pinned()) return;
+      event.preventDefault();
+      show(i);
+    });
+    // 키보드로 옮겨 가면 해당 사례를 보여 줍니다.
+    item.addEventListener('focusin', (event) => {
+      if (pinned() && i !== active && (event.target as Element).matches(':focus-visible')) show(i);
+    });
+  });
+</script>

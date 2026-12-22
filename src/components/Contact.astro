@@ -1,0 +1,24 @@
+---
+import { links, profile } from '../data/profile';
+---
+<footer class="contact">
+  <div class="curve" aria-hidden="true"></div>
+  <h2>연락처</h2>
+  <p class="email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+  <div class="foot">
+    <span>{profile.name}</span>
+    <div>{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  </div>
+</footer>
+
+<script>
+  import { clamp, onScroll } from '../scripts/scroll';
+
+  // 연락처가 화면 아래에 닿을 때부터 페이지 끝까지 흰 곡선을 폅니다.
+  const contact = document.querySelector<HTMLElement>('.contact')!;
+  onScroll(() => {
+    const seen = innerHeight - contact.getBoundingClientRect().top;
+    const range = Math.min(contact.offsetHeight, innerHeight);
+    contact.style.setProperty('--open', clamp(seen / range, 0, 1).toFixed(4));
+  });
+</script>

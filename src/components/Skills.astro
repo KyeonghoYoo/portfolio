@@ -1,0 +1,16 @@
+---
+import { skills } from '../data/skills';
+---
+<section id="skills" class="skills">
+  <div class="table">
+    <h2>기술 스택</h2>
+    <dl>
+      {skills.map((s) => (
+        <div>
+          <dt>{s.area}</dt>
+          <dd>{s.items}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
