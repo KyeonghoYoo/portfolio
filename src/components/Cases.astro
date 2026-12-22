@@ -1,0 +1,24 @@
+---
+import { cases } from '../data/cases';
+---
+<section id="cases">
+  <h2>문제 해결</h2>
+  <div class="rows">
+    {cases.map((c) => (
+      <article class="row">
+        <div>
+          <h3>{c.title}</h3>
+          <p class="sub">{c.where}</p>
+        </div>
+        <div>
+          <p class="result">{c.result}</p>
+          <p class="body">
+            {c.detail}
+            {c.link && ' '}
+            {c.link && <a class="link" href={c.link.href}>{c.link.label}</a>}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

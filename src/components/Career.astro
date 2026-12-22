@@ -1,0 +1,31 @@
+---
+import { earlier, jobs } from '../data/career';
+---
+<section id="career">
+  <h2>경력</h2>
+  <div class="rows">
+    {jobs.map((j) => (
+      <article class="row dated">
+        <div>
+          <h3>{j.company}</h3>
+          <p class="sub">{j.role}</p>
+        </div>
+        <div>
+          <p class="body">{j.text}</p>
+          <p class="sub">{j.stack}</p>
+        </div>
+        <p class="when">{j.period}</p>
+      </article>
+    ))}
+  </div>
+  <h3 class="minor">프로젝트, 학력, 수상</h3>
+  <ul class="brief">
+    {earlier.map((e) => (
+      <li>
+        <span class="what">{e.href ? <a class="link" href={e.href}>{e.what}</a> : e.what}</span>
+        <span class="note">{e.detail}</span>
+        <span class="when">{e.when}</span>
+      </li>
+    ))}
+  </ul>
+</section>

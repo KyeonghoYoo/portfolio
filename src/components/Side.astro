@@ -1,0 +1,13 @@
+---
+import { links, profile, sections } from '../data/profile';
+---
+<header class="side">
+  <a class="name" href="#top">{profile.name}</a>
+  <nav class="toc" aria-label="본문">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+  </nav>
+  <div class="reach">
+    <a href={`mailto:${profile.email}`}><span class="wide">{profile.email}</span><span class="narrow">메일</span></a>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+</header>

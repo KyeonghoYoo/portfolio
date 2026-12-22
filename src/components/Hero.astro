@@ -1,0 +1,18 @@
+---
+import Phone from './Phone.astro';
+import { profile } from '../data/profile';
+import { rail } from '../data/riderly';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="hero">
+  <h1 class="statement">
+    <span class="ink">오토바이 모임 앱 <span class="keep"><img class="icon" src={`${base}/app-icon.webp`} alt="" width="46" height="46" /> 라이덜리를</span></span>
+    {' '}
+    <span class="turn">만들고 있는 개발자 유경호입니다.</span>
+  </h1>
+  <p class="lede">{profile.intro}</p>
+</section>
+<div class="rail" role="region" aria-label="라이덜리 앱 화면" tabindex="0">
+  {rail.map((s, i) => <Phone screen={s} eager={i < 2} />)}
+</div>

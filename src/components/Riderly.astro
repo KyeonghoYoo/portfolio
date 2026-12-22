@@ -1,0 +1,35 @@
+---
+import Phone from './Phone.astro';
+import { figures, panels, riderly } from '../data/riderly';
+---
+<section id="riderly">
+  <div class="split">
+    <div>
+      <h2>{riderly.title}</h2>
+      <p class="body">{riderly.summary}</p>
+      <p class="stores">
+        {riderly.links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+        <span>{riderly.period}</span>
+      </p>
+    </div>
+    <dl class="figures">
+      {figures.map((f) => (
+        <div>
+          <dt>{f.label} <small>{f.note}</small></dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="pair">
+    {panels.map((s) => <Phone screen={s} />)}
+  </div>
+  <div class="rows">
+    {riderly.details.map((d) => (
+      <div class="row">
+        <h3>{d.name}</h3>
+        <p class="body">{d.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
