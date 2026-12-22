@@ -31,7 +31,7 @@ export const riderly = {
   title: '라이덜리',
   period: '2025.07 ~ 현재',
   summary:
-    '라이더들이 번개 모임(벙개)을 열고 같이 달릴 사람을 구하는 앱입니다. 기획부터 개발, 배포, 운영까지 맡고 있고, 모바일 앱은 전체 커밋 4,386건 중 4,105건을 직접 작업했습니다.',
+    '라이더들이 번개 모임(벙개)을 열고 같이 달릴 사람을 구하는 앱입니다. 2025년 7월에 시작해 2026년 4월에 출시했고, 모바일 앱은 전체 커밋 4,386건 중 4,105건을 직접 작업했습니다.',
   links: [
     { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.riderly' },
     { label: 'App Store', href: 'https://apps.apple.com/kr/app/id6757925878' },
@@ -48,10 +48,6 @@ export const riderly = {
     {
       name: '배포, 운영',
       text: 'fastlane과 Xcode Cloud로 배포하고 있습니다. 앱을 법인 계정으로 이전하는 작업과 스토어 심사 대응도 직접 했습니다.',
-    },
-    {
-      name: '사용 기술',
-      text: 'Kotlin Multiplatform, Compose Multiplatform, Koin, Ktor, Ktorfit, Room, Coroutines, STOMP, NAVER 지도 SDK, Google Play Billing, StoreKit, Firebase',
     },
   ],
 };

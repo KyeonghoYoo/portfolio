@@ -3,16 +3,15 @@ export interface Job {
   company: string;
   role: string;
   text: string;
-  stack: string;
+  stack?: string;
 }
 
 export const jobs: Job[] = [
   {
     period: '2025.07 ~ 현재',
     company: '라이덜리',
-    role: '대표, 모바일 앱 개발',
-    text: '오토바이 모임 앱 라이덜리를 개발해서 2026년 4월 Android와 iOS에 출시했습니다. 디자이너, 개발자와 함께 일하면서 작업 분배와 PR 리뷰, 출시 일정 관리도 하고 있습니다.',
-    stack: 'Kotlin Multiplatform, Compose Multiplatform, Swift, Firebase',
+    role: '창업자, 대표',
+    text: '사실상 1인 창업자로 서비스 기획, 앱 개발, 마케팅, 사업 제휴, 회계 등 회사 운영 전반을 맡고 있습니다. 2026년 4월 Android와 iOS 앱을 출시했고, 디자이너, 개발자와 협업하면서 작업 분배와 출시 일정도 관리했습니다.',
   },
   {
     period: '2024.03 ~ 2024.08',

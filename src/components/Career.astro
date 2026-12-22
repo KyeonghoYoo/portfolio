@@ -12,7 +12,7 @@ import { earlier, jobs } from '../data/career';
         </div>
         <div>
           <p class="body">{j.text}</p>
-          <p class="sub">{j.stack}</p>
+          {j.stack && <p class="sub">{j.stack}</p>}
         </div>
         <p class="when">{j.period}</p>
       </article>
