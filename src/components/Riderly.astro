@@ -2,11 +2,11 @@
 import Phone from './Phone.astro';
 import { figures, panels, riderly } from '../data/riderly';
 ---
-<section id="riderly">
+<section id="riderly" class="riderly">
   <div class="split">
-    <div>
+    <div class="about">
       <h2>{riderly.title}</h2>
-      <p class="body">{riderly.summary}</p>
+      <p class="summary">{riderly.summary}</p>
       <p class="stores">
         {riderly.links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
         <span>{riderly.period}</span>
@@ -24,11 +24,11 @@ import { figures, panels, riderly } from '../data/riderly';
   <div class="pair">
     {panels.map((s) => <Phone screen={s} />)}
   </div>
-  <div class="rows">
+  <div class="details">
     {riderly.details.map((d) => (
-      <div class="row">
+      <div class="split">
         <h3>{d.name}</h3>
-        <p class="body">{d.text}</p>
+        <p>{d.text}</p>
       </div>
     ))}
   </div>

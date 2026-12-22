@@ -2,7 +2,7 @@
 
 https://kyeonghoyoo.github.io/portfolio
 
-Astro와 TypeScript로 만든 정적 사이트입니다. 화면에 싣는 자바스크립트는 없습니다.
+Astro와 TypeScript로 만든 정적 사이트입니다. 첫 화면의 움직임은 CSS로 만들었고, 자바스크립트는 메뉴, 화면 줄 넘기기, 문제 해결 전환, 스크롤 효과에만 씁니다. 스크립트를 끄거나 기기에서 움직임 줄이기를 켜도 내용은 모두 보입니다.
 
 ## 내용 고치기
 

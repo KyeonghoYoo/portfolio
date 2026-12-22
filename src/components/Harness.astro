@@ -1,8 +1,22 @@
 ---
+import Words from './Words.astro';
 import { harness } from '../data/skills';
 ---
-<section id="ai">
-  <h2>AI 활용</h2>
-  <p class="claim">{harness.claim}</p>
-  <p class="body measure">{harness.detail}</p>
+<section id="ai" class="ai">
+  <div class="table">
+    <h2>AI 활용</h2>
+    <div>
+      <p class="claim"><Words text={harness.claim} /></p>
+      <p class="proof">{harness.detail}</p>
+    </div>
+  </div>
 </section>
+
+<script>
+  const claim = document.querySelector('.claim')!;
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    claim.classList.add('in');
+    observer.disconnect();
+  }).observe(claim);
+</script>

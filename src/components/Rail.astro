@@ -1,0 +1,99 @@
+---
+import Phone from './Phone.astro';
+import { rail } from '../data/riderly';
+
+// 끊기지 않게 같은 줄을 이어 붙입니다. 앞의 한 벌은 한 바퀴 돈 뒤 왼쪽 여백을 채웁니다.
+const copies = [1, 2];
+---
+<div class="rail" role="region" aria-label="라이덜리 앱 화면" tabindex="0">
+  <div class="track">
+    <div class="set lead" aria-hidden="true">{rail.map((s) => <Phone screen={s} copy eager />)}</div>
+    <div class="set">{rail.map((s) => <Phone screen={s} eager />)}</div>
+    {copies.map(() => (
+      <div class="set copy" aria-hidden="true">{rail.map((s) => <Phone screen={s} copy eager />)}</div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const track = rail.querySelector<HTMLElement>('.track')!;
+  const set = rail.querySelector<HTMLElement>('.set:not(.lead)')!;
+  const flow = track.getAnimations()[0];
+
+  // 움직임 줄이기를 켠 기기에는 애니메이션이 없고, 브라우저 기본 가로 스크롤로 넘깁니다.
+  if (flow) {
+    const duration = Number(flow.effect!.getComputedTiming().duration);
+    const FRICTION = 325;
+    let glide = 0;
+
+    /** 화면 줄을 px만큼 옮깁니다. 양수면 오른쪽입니다. */
+    const move = (px: number) => {
+      const time = Number(flow.currentTime ?? 0) - (px / set.offsetWidth) * duration;
+      flow.currentTime = ((time % duration) + duration) % duration;
+      rail.classList.add('moved');
+    };
+
+    const hold = () => {
+      cancelAnimationFrame(glide);
+      rail.classList.add('held');
+    };
+
+    const release = (velocity: number) => {
+      let last = performance.now();
+      const step = (now: number) => {
+        const elapsed = now - last;
+        last = now;
+        move(velocity * elapsed);
+        velocity *= Math.exp(-elapsed / FRICTION);
+        if (Math.abs(velocity) > 0.03) glide = requestAnimationFrame(step);
+        else rail.classList.remove('held');
+      };
+      glide = requestAnimationFrame(step);
+    };
+
+    let pointer: { id: number; x: number; time: number; velocity: number; moved: boolean } | null = null;
+
+    rail.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      hold();
+      pointer = { id: event.pointerId, x: event.clientX, time: event.timeStamp, velocity: 0, moved: false };
+    });
+    rail.addEventListener('pointermove', (event) => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      const dx = event.clientX - pointer.x;
+      if (!pointer.moved && Math.abs(dx) < 6) return;
+      if (!pointer.moved) rail.setPointerCapture(event.pointerId);
+      const elapsed = Math.max(1, event.timeStamp - pointer.time);
+      pointer = { ...pointer, x: event.clientX, time: event.timeStamp, velocity: dx / elapsed, moved: true };
+      move(dx);
+    });
+    const end = (event: PointerEvent) => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      // 잠시 멈췄다가 손을 떼면 밀지 않습니다.
+      const idle = event.timeStamp - pointer.time > 80;
+      release(idle ? 0 : pointer.velocity);
+      pointer = null;
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+
+    rail.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        move(-event.deltaX);
+      },
+      { passive: false },
+    );
+
+    rail.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      hold();
+      const panel = set.offsetWidth / set.children.length;
+      release(((event.key === 'ArrowLeft' ? 1 : -1) * panel) / FRICTION);
+    });
+  }
+</script>

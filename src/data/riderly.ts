@@ -4,20 +4,21 @@ export interface Screen {
   caption: string;
   alt: string;
   height: number;
-  dark?: boolean;
+  /** 바탕색. 없으면 회색 */
+  tone?: 'orange' | 'navy';
 }
 
-/** 첫 화면에서 옆으로 넘기는 카드 */
+/** 첫 화면에서 옆으로 흐르는 카드 */
 export const rail: Screen[] = [
   { file: 'feed', caption: '라이딩 피드', alt: '라이딩 사진이 올라온 라이덜리 홈 피드', height: 1565 },
-  { file: 'map', caption: '벙개 지도', alt: '벙개 모임이 표시된 지도와 모임 목록', height: 1545 },
+  { file: 'map', caption: '벙개 지도', alt: '벙개 모임이 표시된 지도와 모임 목록', height: 1545, tone: 'orange' },
   { file: 'route', caption: '경로 설정', alt: '물의정원에서 용문산까지 이어지는 경로 지도', height: 1556 },
-  { file: 'chat', caption: '벙개 채팅', alt: '벙개 참여자들의 채팅방', height: 1556 },
+  { file: 'chat', caption: '벙개 채팅', alt: '벙개 참여자들의 채팅방', height: 1556, tone: 'navy' },
 ];
 
 export const panels: Screen[] = [
   { file: 'detail', caption: '벙개 상세', alt: '벙개 일정, 조건, 참여자 목록이 있는 상세 화면', height: 1545 },
-  { file: 'voice', caption: '그룹 보이스콜', alt: '네 명이 참여 중인 보이스콜 화면', height: 1565, dark: true },
+  { file: 'voice', caption: '그룹 보이스콜', alt: '네 명이 참여 중인 보이스콜 화면', height: 1565, tone: 'navy' },
 ];
 
 export const figures = [

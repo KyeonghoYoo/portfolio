@@ -3,22 +3,26 @@ import type { Screen } from '../data/riderly';
 
 interface Props {
   screen: Screen;
+  /** 이어 붙인 복사본이면 대체 텍스트를 비웁니다. */
+  copy?: boolean;
   eager?: boolean;
 }
 
-const { screen, eager = false } = Astro.props;
+const { screen, copy = false, eager = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<figure class={screen.dark ? 'panel dark' : 'panel'}>
-  <figcaption>{screen.caption}</figcaption>
-  <div class="phone">
-    <img
-      src={`${base}/screens/${screen.file}.webp`}
-      alt={screen.alt}
-      width="720"
-      height={screen.height}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+<figure class:list={['panel', screen.tone]}>
+  <div class="ground">
+    <div class="phone">
+      <img
+        src={`${base}/screens/${screen.file}.webp`}
+        alt={copy ? '' : screen.alt}
+        width="720"
+        height={screen.height}
+        loading={eager ? 'eager' : 'lazy'}
+        draggable="false"
+      />
+    </div>
   </div>
+  <figcaption>{screen.caption}</figcaption>
 </figure>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Side from '../components/Side.astro';
+import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Riderly from '../components/Riderly.astro';
 import Cases from '../components/Cases.astro';
@@ -11,7 +11,7 @@ import Contact from '../components/Contact.astro';
 import { profile } from '../data/profile';
 ---
 <Base title={`${profile.name} 포트폴리오`} description={profile.description}>
-  <Side />
+  <Header />
   <main id="main">
     <Hero />
     <Riderly />
@@ -19,6 +19,6 @@ import { profile } from '../data/profile';
     <Career />
     <Harness />
     <Skills />
-    <Contact />
   </main>
+  <Contact />
 </Base>
